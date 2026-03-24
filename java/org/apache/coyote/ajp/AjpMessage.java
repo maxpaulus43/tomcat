@@ -223,7 +223,7 @@ public class AjpMessage {
 
     private boolean checkOverflow(int numBytes) {
         if (pos + numBytes + 3 > buf.length) {
-            log.error(sm.getString("ajpmessage.overflow", "" + numBytes, "" + pos),
+            log.error(sm.getString("ajpmessage.overflow", Integer.toString(numBytes), Integer.toString(pos)),
                     new ArrayIndexOutOfBoundsException());
             if (log.isDebugEnabled()) {
                 dump("Overflow/coBytes");
@@ -316,7 +316,7 @@ public class AjpMessage {
         len = getInt();
         // Verify message signature
         if ((toContainer && mark != 0x1234) || (!toContainer && mark != 0x4142)) {
-            log.error(sm.getString("ajpmessage.invalid", "" + mark));
+            log.error(sm.getString("ajpmessage.invalid", Integer.toString(mark)));
             if (log.isTraceEnabled()) {
                 dump("In");
             }
